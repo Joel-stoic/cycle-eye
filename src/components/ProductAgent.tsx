@@ -150,14 +150,15 @@ const ProductAgent: React.FC = () => {
           <input
             type="text"
             placeholder="Explore product agents"
-            className="rounded-md border border-gray-300 px-4 py-2 text-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+            className="rounded-md border border-gray-300 px-2 py-1 text-xs sm:px-4 sm:py-2 sm:text-sm text-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-400"
           />
           <button
             type="submit"
-            className="rounded-md bg-black px-5 py-2 text-white hover:bg-gray-800 transition"
+            className="rounded-md bg-black px-3 py-1 text-xs sm:px-5 sm:py-2 sm:text-base text-white hover:bg-gray-800 transition"
           >
             Book a demo
           </button>
+
         </form>
       </div>
     </section>
