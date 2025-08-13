@@ -1,15 +1,15 @@
 'use client'
 
-import React, { useState } from 'react';
-import Image from 'next/image';
+import React, { useState } from 'react'
+import Image from 'next/image'
 
 interface Agent {
-  name: string;
-  desc: string;
-  bg: string;
-  image: string;
-  tags: string[];
-  details: string;
+  name: string
+  desc: string
+  bg: string
+  image: string
+  tags: string[]
+  details: string
 }
 
 const agents: Agent[] = [
@@ -41,11 +41,10 @@ const agents: Agent[] = [
     tags: ['Close feedback loops', 'Drive improvements', 'Measure impact'],
     details: 'Ensuring customer feedback leads to action.',
   },
-];
+]
 
 const ProductAgent: React.FC = () => {
-  // Type the state to either Agent or null
-  const [selectedAgent, setSelectedAgent] = useState<Agent | null>(null);
+  const [selectedAgent, setSelectedAgent] = useState<Agent | null>(null)
 
   return (
     <section className="flex flex-col items-center text-center space-y-10 px-4 py-16 m-5">
@@ -53,20 +52,38 @@ const ProductAgent: React.FC = () => {
         Meet your product agents – built to bring the voice–of–customer into every release.
       </h2>
 
-      {/* Cards */}
-      <div className="flex flex-col md:flex-row justify-center items-stretch gap-8 w-full max-w-5xl">
+      {/* Cards container */}
+      <div
+        className="
+          flex 
+          overflow-x-auto md:overflow-visible 
+          snap-x snap-mandatory
+          gap-8 w-full max-w-5xl
+          md:grid md:grid-cols-3 md:gap-8 md:auto-cols-fr
+          scroll-container
+        "
+      >
         {agents.map((agent) => (
           <div
             key={agent.name}
             onClick={() => setSelectedAgent(agent)}
-            className="cursor-pointer group relative flex flex-col items-center rounded-xl p-4 pt-20 text-center shadow-md w-[160px] min-h-[130px]"
+            className="
+              cursor-pointer 
+              group 
+              relative 
+              flex-shrink-0 snap-start
+              flex flex-col items-center rounded-xl p-4 pt-20 text-center shadow-md 
+              w-[260px] md:w-auto min-h-[130px]
+            "
             style={{ backgroundColor: agent.bg }}
           >
             {/* Eye Image */}
             <div
-              className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2
-                          transform transition-transform duration-300 ease-in-out
-                          group-hover:-translate-y-6 group-hover:scale-110 group-hover:-rotate-3"
+              className="
+                absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2
+                transform transition-transform duration-300 ease-in-out
+                group-hover:-translate-y-6 group-hover:scale-110 group-hover:-rotate-3
+              "
             >
               <Image
                 src={agent.image}
@@ -88,13 +105,11 @@ const ProductAgent: React.FC = () => {
         <div
           onClick={() => setSelectedAgent(null)}
           className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center p-6 z-50"
-
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="rounded-xl p-8 max-w-md w-full text-center relative"
             style={{ backgroundColor: selectedAgent.bg }}
-
           >
             <button
               onClick={() => setSelectedAgent(null)}
@@ -127,10 +142,9 @@ const ProductAgent: React.FC = () => {
 
             <p className="mt-6 text-gray-700 text-sm">{selectedAgent.details}</p>
           </div>
-
         </div>
-
       )}
+
       <div className="">
         <form className="mt-6 flex justify-center gap-4" action="">
           <input
@@ -145,10 +159,9 @@ const ProductAgent: React.FC = () => {
             Book a demo
           </button>
         </form>
-
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default ProductAgent;
+export default ProductAgent
